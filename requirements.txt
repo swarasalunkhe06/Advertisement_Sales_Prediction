@@ -1,0 +1,8 @@
+import sys, sklearn, pandas, streamlit
+
+with open("requirements.txt", "w") as f:
+    f.write(f"streamlit=={streamlit.__version__}\n")
+    f.write(f"scikit-learn=={sklearn.__version__}\n")
+    f.write(f"pandas=={pandas.__version__}\n")
+
+print("Python", sys.version_info.major, sys.version_info.minor, sep=" ")
