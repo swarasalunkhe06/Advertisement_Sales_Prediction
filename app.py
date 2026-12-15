@@ -1,8 +1,10 @@
-import pickle
-import pandas as pd
 import streamlit as st
 
-model = pickle.load(open("model.pkl", "rb"))
+# Numbers learned by your model in the notebook
+INTERCEPT = 3.254097114418883
+COEF_TV = 0.0437726
+COEF_RADIO = 0.19343299
+COEF_NEWSPAPER = -0.00222879
 
 st.title("Sales Prediction App")
 
@@ -11,6 +13,6 @@ radio = st.number_input("Radio budget", 0.0, 50.0, 23.0)
 newspaper = st.number_input("Newspaper budget", 0.0, 114.0, 30.0)
 
 if st.button("Predict"):
-    new_data = pd.DataFrame({"TV": [tv], "radio": [radio], "newspaper": [newspaper]})
-    prediction = model.predict(new_data)[0]
+    prediction = (INTERCEPT + COEF_TV * tv
+                  + COEF_RADIO * radio + COEF_NEWSPAPER * newspaper)
     st.success(f"Predicted sales: {prediction:.2f}")
